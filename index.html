@@ -1698,13 +1698,22 @@ article > :empty:not(img){display:none}
       root.querySelector('#tvScreen2').style.display = 'none';
       root.querySelector('#tvScreen1').style.display = 'block';
     };
-    root.querySelector('#tvBookingFormReal').onsubmit = function(e) {
+    var submitBtn = root.querySelector('#tvBookingFormReal button[type="submit"]');
+    submitBtn.type = 'button';
+    submitBtn.onclick = function(e) {
       e.preventDefault();
+      e.stopPropagation();
+
       var name = root.querySelector('#tvInName').value.trim();
       var phone = root.querySelector('#tvInPhone').value.trim();
       var date = root.querySelector('#tvInDate').value;
       var time = root.querySelector('#tvInTime').value;
       var guests = root.querySelector('#tvInGuests').value;
+
+      if (!name || !phone || !date || !time || !guests) {
+        alert('Пожалуйста, заполните все поля: имя, телефон, дату, время и количество гостей.');
+        return;
+      }
 
       var msg = 'Здравствуйте! Хочу забронировать столик в баре «Творчество»:\n' +
                 '• Имя: ' + name + '\n' +
@@ -1714,7 +1723,7 @@ article > :empty:not(img){display:none}
                 '• Гостей: ' + guests;
 
       var vkLink = 'https://' + 'vk.me/bar_tvorchestvo?text=' + encodeURIComponent(msg);
-      window.location.href = vkLink;
+      window.open(vkLink, '_blank') || (window.location.href = vkLink);
     };
   }
 
